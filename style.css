@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Width */
+::-webkit-scrollbar{
+    width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track{
+    background: #18181b; /* zinc-900 */
+}
+
+/* Thumb */
+::-webkit-scrollbar-thumb{
+    background-color: #dc2626;
+    border-radius: 9999px;
+    border: 2px solid #18181b;
+}
+
+/* Hover Effect */
+::-webkit-scrollbar-thumb:hover{
+    background: linear-gradient(
+        to bottom,
+        #f87171,
+        #dc2626
+    );
+}

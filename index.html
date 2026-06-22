@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Movie App</title>
+   <link rel="stylesheet" href="style.css">
+   <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+</head>
+<body  class="min-h-screen w-screen box-border flex flex-col space-y-4 bg-black overflow-x-hidden scrollbar">
+
+   <!--Header--> 
+
+   <div class="header relative flex flex-col justify-between -mb-4 w-full h-[500px]">
+      <img
+            src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop"
+            class="absolute w-full h-full object-cover -z-20">
+      <div class="hero-overlay absolute inset-0 bg-black/30 -z-10"></div>
+
+      <div class="header-bar px-8 py-6 flex justify-between items-center">
+ 
+         <div class="title text-2xl sm:text-4xl lg:text-6xl text-red-600 font-bold ">Movies Flix</div>
+      <!--Seacrh Bar--> 
+         <div class="bar flex gap-2 items-center justify-center w-[40%] md:w-[35%] px-2 bg-white/20 border-white/20 border backdrop-blur-sm rounded-full">
+               <i class="fa-solid fa-magnifying-glass px-2 text-white cursor-pointer"></i>
+               <div class="search flex flex-1 justify-between items-center w-full">
+                  <input type="text" class="input w-full outline-none bg-transparent text-white" placeholder="Search a Movie...">
+                  <button class="searchButton bg-red-600 hover:bg-red-700 border-white/10 border text-white rounded-full p-2 m-2 text-sm">search</button>
+               </div>
+         </div>
+      </div>
+
+      <!-- HERO CONTENT -->
+      <div class="heroContent flex flex-col items-center justify-center h-full text-center px-4 ">
+
+            <h1 class="text-4xl md:text-6xl text-white font-bold"> Unlimited Movies,TV Shows & Anime</h1>
+            <p class="text-zinc-300 text-lg md:text-xl mt-5"> Watch anywhere. Discover the latest entertainment.</p>
+            <button class="px-6 py-3 bg-red-600 hover:bg-red-700 mt-5 text-white font-medium rounded-lg">Explore Now</button>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div id="sideBar-overlay" class="overlay fixed inset-0  backdrop-blur-sm hidden"> </div>
+
+      <div id="sideMenu" class="sideMenu fixed overflow-y-auto -translate-x-full opacity-0 transition-all p-6 shadow-xl space-y-6 ease-in-out duration-500 top-0 bg-black/70 border-r border-white/10 backdrop-blur-md w-36 sm:w-64 h-screen flex flex-col gap-2  text-white">
+         <div class="menu hover:bg-white/20 rounded p-2 hover:translate-x-2 transition-all ease-out">Home</div>
+
+         <div class="menu ">
+           <h1 class="flex justify-between items-center mb-2 hover:bg-white/20 hover:translate-x-2 2 rounded p-2  transition-all ease-out">Movies  <i class="arrow fa-solid fa-angle-right text-xs transition-all ease-in-out duration-300"></i></h1>
+               <div class="dropDown hidden text-sm font-normal hover:bg-none px-4 py-2 space-y-2 rounded-lg border border-white/10">
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Popular</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Top Rated</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Upcoming</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Latest</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 ">Watchlist</div>
+            </div>
+         </div>
+
+         <div class="menu ">
+            <h1 class="flex justify-between items-center mb-2 hover:bg-white/20 hover:translate-x-2 rounded p-2  transition-all ease-out">Language  <i class="arrow fa-solid fa-angle-right text-xs transition-all ease-in-out duration-300"></i></h1>
+               <div class="dropDown hidden text-sm font-normal hover:bg-none px-4 py-2 space-y-2 rounded-lg border border-white/10">
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">English</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Hindi</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Korean</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Japanese</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 ">Urdu</div>
+            </div>
+         </div>
+
+         <div class="menu ">
+            <h1 class="flex justify-between items-center mb-2 hover:bg-white/20 hover:translate-x-2  rounded p-2  transition-all ease-out">Genre  <i class="arrow fa-solid fa-angle-right text-xs transition-all ease-in-out duration-300"></i></h1>
+               <div class="dropDown hidden text-sm font-normal hover:bg-none px-4 py-2 space-y-2 rounded-lg border border-white/10">
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Action</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Comedy</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Sci-Fi</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Horror</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 ">Adventure</div>
+            </div>
+         </div>
+
+         <div class="menu ">
+            <h1 class="flex justify-between items-center mb-2 hover:bg-white/20 hover:translate-x-2  rounded p-2  transition-all ease-out">Year  <i class="arrow fa-solid fa-angle-right text-xs transition-all ease-in-out duration-300"></i></h1>
+               <div class="dropDown hidden text-sm font-normal hover:bg-none px-4 py-2 space-y-2 rounded-lg border border-white/10">
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">2026</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">2025</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">2024</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">2020-23</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 ">before 2020</div>
+            </div>
+         </div>
+
+         <div class="menu ">
+            <h1 class="flex justify-between items-center mb-2 hover:bg-white/20 hover:translate-x-2 r rounded p-2  transition-all ease-out">Web Series  <i class="arrow fa-solid fa-angle-right text-xs transition-all ease-in-out duration-300"></i></h1>
+               <div class="dropDown hidden text-sm font-normal hover:bg-none px-4 py-2 space-y-2 rounded-lg border border-white/10">
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Trending</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Latest</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Completed</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Ongoing</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 ">Underrated</div>
+            </div>
+         </div>
+
+         <div class="menu ">
+            <h1 class="flex justify-between items-center mb-2 hover:bg-white/20 hover:translate-x-2 rounded p-2  transition-all ease-out">TV Series  <i class="arrow fa-solid fa-angle-right text-xs transition-all ease-in-out duration-300"></i></h1>
+               <div class="dropDown hidden text-sm font-normal hover:bg-none px-4 py-2 space-y-2 rounded-lg border border-white/10">
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Reality Shows</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Classic</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 border-b border-white/10">Dramas</div>
+                  <div class="hover:bg-blue-500/40 rounded py-2 px-4 ">Top Class</div>
+            </div>
+         </div>
+         
+      </div>
+      
+   </div>
+
+   <!-- MENU BAR -->
+      <div class="menu flex justify-between items-center p-4 bg-zinc-800">
+         <div class="text-white font-medium">Menu</div>
+         <div onclick="sliderIn()" class="hamburger flex flex-col gap-1 cursor-pointer">
+            <span class="block w-5 h-0.5 bg-white"></span>
+            <span class="block w-5 h-0.5 bg-white"></span>
+            <span class="block w-5 h-0.5 bg-white"></span>
+         </div>
+      </div>
+
+   <div class="body flex flex-col p-8">
+
+      <!--Result of Search-->
+      <div class="result  m-3 text-3xl text-white font-medium"></div>
+
+      <h1 class="trendTag text-2xl my-2 font-bold text-white">🔥 Trending</h1>
+
+      <!--Cards-->
+         <div id="cardsBox" class="cardsBox p-4 grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+
+            <!--Card 1-->
+               <div class="card1 bg-zinc-900 rounded-xl overflow-hidden shadow-lg border border-white/30 hover:shadow-white/30 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                     <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c" alt="Joker" class="w-full h-72 object-cover">
+                     
+                     <div class="info p-4">
+                           <h3 class="title text-white text-xl font-bold">Joker</h3>
+                           <div class="flex justify-between mt-2 text-zinc-400 text-sm">
+                              <span class="year">2019</span>
+                              <span class="rating">⭐ 8.4</span>
+                           </div>
+                           <p class="type text-zinc-500 mt-3 text-sm">Crime • Drama</p>
+                     </div>
+               </div>
+
+               <!--Card 2-->
+               <div class="card2 bg-zinc-900 rounded-xl overflow-hidden shadow-lg border border-white/30 hover:shadow-white/30 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                     <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26" alt="Avengers Endgame" class="w-full h-72 object-cover">
+                     
+                     <div class="info p-4">
+                           <h3 class="title text-white text-xl font-bold"> Avengers Endgame</h3>
+                           <div class="flex justify-between mt-2 text-zinc-400 text-sm">
+                              <span class="year">2019</span>
+                              <span class="rating">⭐ 8.6</span>
+                           </div>
+                           <p class="type text-zinc-500 mt-3 text-sm">Action • Adventure</p>
+                     </div>
+               </div>
+
+               <!--Card 3-->
+               <div class="card3 bg-zinc-900 rounded-xl overflow-hidden shadow-lg border border-white/30 hover:shadow-white/30 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                     <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1" alt="Inception" class="w-full h-72 object-cover">
+                     
+                     <div class="info p-4">
+                           <h3 class="title text-white text-xl font-bold"> Inception</h3>
+                           <div class="flex justify-between mt-2 text-zinc-400 text-sm">
+                              <span class="year">2010</span>
+                              <span class="rating">⭐ 8.8</span>
+                           </div>
+                           <p class="type text-zinc-500 mt-3 text-sm">Sci-Fi • Thriller</p>
+                     </div>
+               </div>
+
+               <!--Card 4-->
+               <div class="card4 bg-zinc-900 rounded-xl overflow-hidden shadow-lg border border-white/30 hover:shadow-white/30 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                     <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba" alt="Interstellar" class="w-full h-72 object-cover">
+                     
+                     <div class="info p-4">
+                           <h3 class="title text-white text-xl font-bold">Intersteller</h3>
+                           <div class="flex justify-between mt-2 text-zinc-400 text-sm">
+                              <span class="year">2014</span>
+                              <span class="rating">⭐ 8.7</span>
+                           </div>
+                           <p class="type text-zinc-500 mt-3 text-sm">Adventure • Sci-Fi</p>
+                     </div>
+               </div>
+            </div>
+      
+   </div>
+
+<script>
+   let movies = [];
+let input = document.querySelector(".input");
+let searchButton = document.querySelector(".searchButton");
+let result = document.querySelector(".result");
+let overlay = document.querySelector("#sideBar-overlay");
+let cards = document.querySelector("#cards");
+let cardsBox = document.querySelector(".cardsBox");
+let trendTag = document.querySelector(".trendTag");
+let menus = document.querySelectorAll(".menu")
+
+let sideMenu = document.querySelector("#sideMenu")
+   function sliderIn(){
+      sideMenu.classList.toggle("-translate-x-full");
+      sideMenu.classList.toggle("opacity-0");
+      overlay.classList.toggle("hidden")
+   }
+   function sliderOut(){
+      sideMenu.classList.add("-translate-x-full" , "opacity-0");
+      overlay.classList.add("hidden")
+   }
+   document.addEventListener("click", function(e){
+      const clickedSideMenu = sideMenu.contains(e.target);
+      const clickedHamburger = e.target.closest(".hamburger");
+
+      if(!clickedSideMenu && !clickedHamburger){
+         sliderOut();
+      }
+   });
+
+   function search(){
+      let query = input.value.trim();
+      result.textContent = "Search Results for: " + ` " ${ input.value.trim()} " `;
+      if(query === "") return;
+      getMovie(query);
+
+      trendTag.classList.add("hidden");
+      input.value="";
+   }
+   searchButton.addEventListener("click" , search)
+   input.addEventListener("keydown" , function(e){
+      if(e.key === "Enter"){
+         search();
+      }
+   })
+
+   function render(array){
+      cardsBox.innerHTML="";
+      if(array.length === 0 ){
+         cardsBox.innerHTML= `
+                              <h1 class="text-lg px-4 py-2 bg-red-500/10 border border-red-500/30 text-red-600 rounded animate-pulse">No Movie found</h1>
+                              `
+      }
+      array.forEach(movie => {
+         let movieCard = document.createElement("div");
+
+         movieCard.innerHTML = ` 
+                              <div class="card2 bg-zinc-900 rounded-xl overflow-hidden shadow-lg border border-white/30 hover:shadow-white/30 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                                    <img src="${movie.show.image?.medium || "https://via.placeholder.com/300x400?text=No+Image"}" alt="${movie.show.name}" class="w-full h-72 object-cover">
+                                    
+                                    <div class="info p-4">
+                                          <h3 class="title text-white text-xl font-bold"> ${movie.show.name} </h3>
+                                          <div class="flex justify-between mt-2 text-zinc-400 text-sm">
+                                             <span class="year">${movie.show.premiered?.split("-")[0] || "N/A"}</span>
+                                             <span class="rating">⭐ ${movie.show.rating?.average || "N/A"}</span>
+                                          </div>
+                                          <p class="type text-zinc-500 mt-3 text-sm">${movie.show.genres?.join(" • ") || "Unknown"}</p>
+                                    </div>
+                              </div>
+                           `
+         cardsBox.append(movieCard);
+      });
+      
+   }
+
+   async function getMovie(query) {
+      try{
+         cardsBox.innerHTML = `
+                              <div class="h-96 rounded-lg bg-zinc-900 shadow-sm animate-pulse"></div>
+                              <div class="h-96 rounded-lg bg-zinc-900 shadow-sm animate-pulse"></div>
+                              <div class="h-96 rounded-lg bg-zinc-900 shadow-sm animate-pulse"></div>
+                              <div class="h-96 rounded-lg bg-zinc-900 shadow-sm animate-pulse"></div>
+                              `
+         let response = await fetch( `https://api.tvmaze.com/search/shows?q=${query}`);
+         if(!(response.ok)){
+            throw new Error("Failed to fatch Movie");
+         }
+         let data = await response.json();
+         render(data);
+      }
+      catch(err){
+         alert(err.message)
+      }
+   }
+
+
+   menus.forEach(menu => {
+      const arrow = menu.querySelector(".arrow")
+      const dropDown = menu.querySelector(".dropDown")
+
+      if(!arrow || !dropDown) return;
+
+      menu.addEventListener("mouseenter" , function(e){
+         e.stopPropagation()
+         dropDown.classList.remove("hidden")
+         arrow.classList.add("rotate-90")
+      })
+      menu.addEventListener("mouseleave" , function(e){
+         e.stopPropagation()
+         dropDown.classList.add("hidden")
+         arrow.classList.remove("rotate-90")
+      })
+   });
+   
+</script>
+   
+</body>
+</html>
